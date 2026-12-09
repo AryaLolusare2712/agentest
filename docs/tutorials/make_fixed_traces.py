@@ -125,7 +125,7 @@ def main():
     want = set(ns.ids.split(","))
     kept = []
     shown = {}
-    for line in SRC.read_text().splitlines():
+    for line in SRC.read_text(encoding="utf-8").splitlines():
         rec = json.loads(line)
         spans = rec["resourceSpans"][0]["scopeSpans"][0]["spans"]
         root = spans[0]
@@ -148,7 +148,7 @@ def main():
         return
     if not ns.out:
         ap.error("--out is required unless --show is used")
-    pathlib.Path(ns.out).write_text("\n".join(kept) + "\n")
+    pathlib.Path(ns.out).write_text("\n".join(kept) + "\n", encoding="utf-8")
     print(f"wrote {len(kept)} scenario(s) to {ns.out}")
 
 

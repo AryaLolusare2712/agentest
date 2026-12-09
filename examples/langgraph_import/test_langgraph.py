@@ -106,8 +106,8 @@ def main() -> int:
     if not isinstance(agent_block, dict):
         _fail(f"expected expense_bot in report, got {sorted(data)[:8]}")
 
-    print("LangGraph flagship example — expense_bot (synthetic message lists)")
-    print("Path: import (langgraph_msgs) → std run → sample report")
+    print("LangGraph flagship example - expense_bot (synthetic message lists)")
+    print("Path: import (langgraph_msgs) -> std run -> sample report")
     print("Docs: docs/integrations/langgraph.md")
     print()
     print("Sample checks (illustrative only; open the JSON report for the full set):")
@@ -121,7 +121,7 @@ def main() -> int:
         detail = " ".join(str(cell.get("detail") or "").split())[:120]
         print(f"| {tid} | {cell.get('status')} | {detail} |")
     print()
-    print("Bring an agent trace, contribute a test — see CONTRIBUTING.md")
+    print("Bring an agent trace, contribute a test - see CONTRIBUTING.md")
     return 0
 
 

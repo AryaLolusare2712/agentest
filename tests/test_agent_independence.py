@@ -126,13 +126,13 @@ def test_engine_names_no_agent_id_name_or_declared_tool():
     vocab = set().union(*(_words(a) for a in AGENTS.values()))
     vocab |= set().union(*(_words(a) for a in metadata.load_all(Path(__file__).resolve().parents[1] / "examples" / "agnostic_demo" / "agents").values()))
     vocab = {w for w in vocab if len(w) > 3 and not re.fullmatch(r"[a-z]+", w)}  # single plain words (search, review) are generic vocabulary
-    code = "\n".join(re.sub(r'"""[\s\S]*?"""|#[^\n]*', "", f.read_text()) for f in ENGINE)
+    code = "\n".join(re.sub(r'"""[\s\S]*?"""|#[^\n]*', "", f.read_text(encoding="utf-8")) for f in ENGINE)
     hits = sorted(w for w in vocab if re.search(rf"(?<![\w.-]){re.escape(w)}(?![\w-])", code))
     assert not hits, hits
 
 
 def test_no_branch_on_agent_or_skill_identity():
-    code = "\n".join(f.read_text() for f in ENGINE)
+    code = "\n".join(f.read_text(encoding="utf-8") for f in ENGINE)
     assert not re.search(r"\.id\s*==|agent\s*==\s*['\"]|skill\w*\s*==\s*['\"]|['\"]a\d\d['\"]", code)
 
 

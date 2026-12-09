@@ -104,7 +104,8 @@ def test_unparseable_or_odd_code_gives_no_calls_and_no_error():
 
 def test_code_is_never_executed(tmp_path):
     marker = tmp_path / "ran"
-    code = f"open({str(marker)!r}, 'w').write('x')\n__import__('os').system('touch {marker}')\nexec('print(1)')\nlookup_secret()\n"
+    command = f'touch "{marker.as_posix()}"'
+    code = f"open({str(marker)!r}, 'w').write('x')\n__import__('os').system({command!r})\nexec('print(1)')\nlookup_secret()\n"
     got = _calls([_wrap(code)])
     assert got == [("lookup_secret", {})] and not marker.exists() and not os.path.exists(marker)
 

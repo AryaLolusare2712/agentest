@@ -121,7 +121,7 @@ def test_governance_schema_accepts_the_new_blocks():
 def test_pack_code_names_no_agent_and_no_catalogue_id():
     agents = {d.name for base in (ROOT / "agents", ROOT / "examples") for card in base.rglob("agent-card.json") for d in [card.parent]}
     for f in sorted((ROOT / "src/agentest/standards/packs").glob("*.py")):
-        src = f.read_text()
+        src = f.read_text(encoding="utf-8")
         assert not re.search(r"\ba\d{2}\b", src), f.name
         assert not re.search(r"\.id\s*(==|!=|in\b)", src), f.name
         for n in sorted(a for a in agents if "_" in a):

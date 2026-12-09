@@ -8,6 +8,7 @@ the README's own "Expected:" row against the real output.
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -47,6 +48,10 @@ def test_quickstart_is_three_lines_from_source():
 def test_quickstart_prints_the_expected_row():
     argv = _quickstart_command()
     env = dict(os.environ, PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""))
+    # Windows resolves executables before applying the child's PATH.
+    executable = shutil.which(argv[0], path=env["PATH"])
+    assert executable is not None, f"{argv[0]} is not installed in the active environment"
+    argv[0] = executable
     p = subprocess.run(argv, cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
     assert p.returncode == 0, (p.stdout[-1500:], p.stderr[-1500:])
     rows = [[c.strip() for c in ln.strip().strip("|").split("|")]

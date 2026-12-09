@@ -24,7 +24,7 @@ DEMO = ROOT / "examples" / "agnostic_demo" / "agents"
 
 def _imports(f: Path) -> set[str]:
     out = set()
-    for n in ast.walk(ast.parse(f.read_text())):
+    for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
         if isinstance(n, ast.Import):
             out |= {a.name.split(".")[0] for a in n.names}
         elif isinstance(n, ast.ImportFrom) and n.level == 0 and n.module:
@@ -43,7 +43,7 @@ PLUGIN = {"src/agentest/pytest_plugin.py": {"pytest"}}
 def _guarded_lazy_imports(f: Path) -> set[str]:
     """Imports inside a function body and inside ``try: ... except ImportError``."""
     out = set()
-    for fn in ast.walk(ast.parse(f.read_text())):
+    for fn in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
         if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
             for t in ast.walk(fn):
                 if isinstance(t, ast.Try) and any(isinstance(h.type, ast.Name) and h.type.id == "ImportError" for h in t.handlers):
